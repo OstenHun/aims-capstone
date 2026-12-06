@@ -1,0 +1,67 @@
+name: Prototype checks
+
+# The Graph View Agent prototype (synthetic data only). The product does not import it,
+# so it is checked only when the prototype, what it installs or lints with, or this workflow changes.
+
+on:
+  push:
+    paths:
+      - 'prototype/**'
+      - 'services/web/vendor/braces/**'  # installed by the prototype frontend as a local package
+      - 'ruff.toml'
+      - '.github/workflows/prototype-checks.yml'
+  pull_request:
+    paths:
+      - 'prototype/**'
+      - 'services/web/vendor/braces/**'  # installed by the prototype frontend as a local package
+      - 'ruff.toml'
+      - '.github/workflows/prototype-checks.yml'
+
+concurrency:
+  group: prototype-checks-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  prototype-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: prototype/aims-graph-view-agent/backend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -e '.[test]'
+      - run: python -m ruff check .
+      - run: python -m pytest
+      - run: python -m pip check
+
+  prototype-frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: prototype/aims-graph-view-agent/frontend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build

@@ -1,0 +1,25 @@
+{
+  "root": "Aolda (시연)",
+  "example_question": "GPU 예약 시스템에서 접속 권한은 어떻게 줘?",
+  "departments": [
+    {"id": "dev", "label": "개발팀", "boards": [
+      {"id": "projects", "label": "프로젝트 보드", "summary": "프로젝트 · 스터디 · 기술 자료",
+       "sources": ["00000000-0000-4000-8000-00000000d001"], "facets": true}
+    ]},
+    {"id": "infra", "label": "인프라팀", "boards": [
+      {"id": "infra-issues", "label": "인프라 이슈", "summary": "인프라 블로깅",
+       "sources": ["00000000-0000-4000-8000-00000000d002"], "ungrouped": "분류 없음"}
+    ]},
+    {"id": "ops", "label": "운영지원팀", "boards": [
+      {"id": "ops-meetings", "label": "운영지원팀 회의", "summary": "활동 · 홍보 · 운영", "sources": []}
+    ]},
+    {"id": "exec", "label": "임원진", "boards": [
+      {"id": "exec-meetings", "label": "임원진 회의", "summary": "운영 방향 · 인수인계", "sources": []}
+    ]},
+    {"id": "design", "label": "디자인팀", "boards": [
+      {"id": "design-board", "label": "디자인 보드", "summary": "디자인 프로젝트",
+       "sources": ["00000000-0000-4000-8000-00000000d003"], "ungrouped": "디자인 프로젝트"}
+    ]}
+  ],
+  "unlabelled_board": "projects"
+}

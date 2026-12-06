@@ -1,0 +1,20 @@
+{
+  "name": "@aolda/braces",
+  "version": "3.0.3-aims.1",
+  "private": true,
+  "description": "Local braces 3.0.3 maintenance patch for bounded AST traversal",
+  "main": "index.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=8"
+  },
+  "dependencies": {
+    "fill-range": "^7.1.1"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "LICENSE",
+    "README.md"
+  ]
+}

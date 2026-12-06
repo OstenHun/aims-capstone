@@ -1,0 +1,56 @@
+# Weekly project facet nodes (Sunday 05:00 KST, after the 03:00 reconciliation).
+# Reads the published excerpts, asks the model only for facets whose evidence changed or that readers
+# reported, and writes kind=project_node points into the same collection. See README "프로젝트 6개 항목 노드".
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: aims-project-nodes
+spec:
+  schedule: "0 5 * * 0"
+  timeZone: Asia/Seoul
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      # A failed facet keeps last week's node; one retry covers a passing gateway error.
+      backoffLimit: 1
+      template:
+        metadata:
+          # Qdrant and the model gateway admit the ingestion jobs' label.
+          labels: {aims-qdrant-client: ingestion}
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: nodes
+              image: aims-knowledge:local
+              command: ["python", "-m", "aims_agent.project_nodes"]
+              envFrom:
+                - configMapRef: {name: aims-search}
+                # AIMS_GENERATION_BASE_URL, AIMS_GENERATION_MODEL, AIMS_REPORTS_COLLECTION, and policy.json:
+                # the approval file {"purpose": "project-node-summaries-v1", "base_url": ..., "model": ...}
+                - configMapRef: {name: aims-project-nodes}
+                - secretRef: {name: aims-embedding}
+              env:
+                - {name: AIMS_PROJECT_NODE_POLICY, value: /etc/aims-project-nodes/policy.json}
+                # A key that may write aims_notion_v1 and read the report collection.
+                - name: QDRANT_API_KEY
+                  valueFrom: {secretKeyRef: {name: aims-qdrant-node-builder, key: QDRANT_API_KEY}}
+                - name: AIMS_REPORTS_QDRANT_API_KEY
+                  valueFrom: {secretKeyRef: {name: aims-qdrant-node-builder, key: QDRANT_API_KEY}}
+                - name: AOLDA_AIMS_API_KEY
+                  valueFrom: {secretKeyRef: {name: aims-embedding, key: AIMS_EMBEDDING_API_KEY}}
+              volumeMounts:
+                - {name: approval, mountPath: /etc/aims-project-nodes, readOnly: true}
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities: {drop: ["ALL"]}
+          volumes:
+            - name: approval
+              configMap:
+                name: aims-project-nodes
+                items: [{key: policy.json, path: policy.json}]

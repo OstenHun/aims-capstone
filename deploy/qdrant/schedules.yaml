@@ -1,0 +1,98 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: aims-sync-state
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: {storage: 1Gi}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: aims-sync-incremental
+spec:
+  schedule: "*/5 * * * *"
+  timeZone: Asia/Seoul
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            fsGroup: 10001
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: sync
+              image: aims-knowledge:local
+              command: ["python", "-m", "aims_ingestion"]
+              args: ["incremental"]
+              envFrom:
+                - configMapRef: {name: aims-search}
+                - configMapRef: {name: aims-notion-source}
+                - secretRef: {name: aims-qdrant-writer}
+                # The keyword side collection's name and write key, when it is set up.
+                - secretRef: {name: aims-qdrant-keywords-writer, optional: true}
+                - secretRef: {name: aims-embedding}
+                - secretRef: {name: aims-notion-reader}
+              env:
+                - {name: AIMS_SYNC_DB, value: /state/sync.sqlite}
+              volumeMounts:
+                - {name: state, mountPath: /state}
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities: {drop: ["ALL"]}
+          volumes:
+            - name: state
+              persistentVolumeClaim: {claimName: aims-sync-state}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: aims-sync-full
+spec:
+  schedule: "0 3 * * *"
+  timeZone: Asia/Seoul
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            fsGroup: 10001
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: sync
+              image: aims-knowledge:local
+              command: ["python", "-m", "aims_ingestion"]
+              args: ["full"]
+              envFrom:
+                - configMapRef: {name: aims-search}
+                - configMapRef: {name: aims-notion-source}
+                - secretRef: {name: aims-qdrant-writer}
+                # The keyword side collection's name and write key, when it is set up.
+                - secretRef: {name: aims-qdrant-keywords-writer, optional: true}
+                - secretRef: {name: aims-embedding}
+                - secretRef: {name: aims-notion-reader}
+              env:
+                - {name: AIMS_SYNC_DB, value: /state/sync.sqlite}
+              volumeMounts:
+                - {name: state, mountPath: /state}
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities: {drop: ["ALL"]}
+          volumes:
+            - name: state
+              persistentVolumeClaim: {claimName: aims-sync-state}

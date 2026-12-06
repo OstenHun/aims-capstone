@@ -1,0 +1,66 @@
+name: Product checks
+
+# Question server, Notion ingestion, their search integration and the shared documents.
+# The product web has its own workflow; the earlier Graph View prototype has prototype-checks.yml.
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: product-checks-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  python-and-docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - name: Install question server
+        run: python -m pip install -e 'services/agent[test]'
+      - name: Python lint
+        run: python -m ruff check services/agent services/ingestion scripts tests
+      - name: Question server tests
+        run: python -m pytest -c services/agent/pyproject.toml services/agent/tests
+      - name: Dependency consistency
+        run: python -m pip check
+      - name: Documentation links
+        run: python -B scripts/check_docs.py --orphans
+      - name: Documentation checker tests
+        run: python -B -m unittest discover -s scripts/tests -v
+
+  notion-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.16.3
+        ports:
+          - 6333:6333
+    env:
+      PYTHONPATH: services/agent/src:services/ingestion/src
+      AIMS_TEST_QDRANT: http://127.0.0.1:6333
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -e 'services/agent[test]' pyyaml==6.0.3
+      - run: curl --fail --retry 10 --retry-all-errors http://127.0.0.1:6333/readyz
+      - run: python -m unittest discover -s services/ingestion/tests -v
+      - run: python -m pytest tests/integration/test_notion_qdrant.py tests/integration/test_qdrant_deploy.py tests/integration/test_keyword_search.py
+      - run: docker build -f deploy/qdrant/Dockerfile -t aims-knowledge:test .
+      - run: docker run --rm aims-knowledge:test python -m aims_ingestion --help
+      # The question server image must load the member-answer model client it may be configured to use.
+      - run: docker run --rm aims-knowledge:test python -c "import aims_agent.member_answers"

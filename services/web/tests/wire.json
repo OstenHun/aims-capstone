@@ -1,0 +1,129 @@
+{
+  "answered": [
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 1,
+      "type": "run.started",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {}
+    },
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 2,
+      "type": "graph.noop",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {
+        "reason_code": "no_graph_context",
+        "fallback": "preserve_view",
+        "bundle_id": "synthetic-bundle-test-1",
+        "generation": "synthetic-generation-1"
+      }
+    },
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 3,
+      "type": "answer.started",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {
+        "answer_id": "answer-web-test",
+        "bundle_id": "synthetic-bundle-test-1",
+        "generation": "synthetic-generation-1",
+        "claims": [
+          {
+            "part_index": 0,
+            "evidence_ids": [
+              "synthetic-evidence-goal"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidence_id": "synthetic-evidence-goal",
+            "source_id": "synthetic-source-test",
+            "source_version": "synthetic-revision-1",
+            "locator": {
+              "block_id": "synthetic-block-goal",
+              "start": 0,
+              "end": 43
+            }
+          }
+        ]
+      }
+    },
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 4,
+      "type": "answer.delta",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {
+        "answer_id": "answer-web-test",
+        "bundle_id": "synthetic-bundle-test-1",
+        "generation": "synthetic-generation-1",
+        "part_index": 0,
+        "text": "합성 문서의 발췌: 합성 테스트 프로젝트는 근거 조회와 정확한 원문 인용을 검증하는 가상 사례다."
+      }
+    },
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 5,
+      "type": "answer.completed",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {
+        "answer_id": "answer-web-test",
+        "bundle_id": "synthetic-bundle-test-1",
+        "generation": "synthetic-generation-1",
+        "part_count": 1
+      }
+    },
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 6,
+      "type": "run.completed",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {
+        "outcome": "answered",
+        "reason_code": null
+      }
+    }
+  ],
+  "abstained": [
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 1,
+      "type": "run.started",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {}
+    },
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 2,
+      "type": "graph.noop",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {
+        "reason_code": "no_evidence",
+        "fallback": "preserve_view",
+        "bundle_id": null,
+        "generation": null
+      }
+    },
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 3,
+      "type": "run.completed",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {
+        "outcome": "abstained",
+        "reason_code": "no_evidence"
+      }
+    }
+  ]
+}

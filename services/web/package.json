@@ -1,0 +1,58 @@
+{
+  "name": "aims-product-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:browser": "node tests/browser-check.mjs"
+  },
+  "dependencies": {
+    "@assistant-ui/react": "0.15.29",
+    "@fontsource-variable/noto-sans-kr": "5.3.1",
+    "cytoscape": "3.34.1",
+    "next": "16.4.6",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "16.4.6",
+    "@types/node": "24.3.0",
+    "@types/react": "19.1.10",
+    "@types/react-dom": "19.1.7",
+    "eslint": "10.10.0",
+    "eslint-plugin-import-x": "4.17.1",
+    "eslint-plugin-jsx-a11y-x": "0.2.0",
+    "eslint-plugin-react-dom": "5.19.1",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-jsx": "5.19.1",
+    "eslint-plugin-react-x": "5.19.1",
+    "globals": "16.4.0",
+    "playwright": "1.62.1",
+    "typescript": "5.9.2",
+    "typescript-eslint": "8.70.0",
+    "vitest": "4.1.12",
+    "braces": "file:vendor/braces"
+  },
+  "packageManager": "npm@11.12.0",
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "allowScripts": {
+    "unrs-resolver@1.12.2": true
+  },
+  "overrides": {
+    "@next/eslint-plugin-next@16.4.6": {
+      "fast-glob@3.3.1": {
+        "micromatch@4.0.8": {
+          "braces": "$braces"
+        }
+      }
+    }
+  }
+}

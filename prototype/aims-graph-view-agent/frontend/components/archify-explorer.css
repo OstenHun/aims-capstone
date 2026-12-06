@@ -1,0 +1,144 @@
+/* Archify Classic design adapted to the existing AIMS explorer.
+ * Copyright (c) 2026 tt-a1i (Archify), Copyright (c) 2025 Cocoon AI.
+ * MIT: see ../THIRD_PARTY_NOTICES.md. AIMS node kinds retain their colors.
+ */
+.knowledge-explorer.archify-explorer {
+  color-scheme: dark;
+  /* AOLDA primary/secondary tokens; graph kinds remain semantic colors. */
+  --knowledge-bg: #181818;
+  --knowledge-surface: #131720;
+  --knowledge-raised: #232527;
+  --knowledge-ink: #fafafa;
+  --knowledge-muted: #bfbfbf;
+  --knowledge-line: #444444;
+  --knowledge-brand: #48a4ea;
+  --knowledge-brand-soft: #252d41;
+  --knowledge-brand-soft-strong: #4a5b82;
+  --knowledge-accent: #1a8ee5;
+  --knowledge-on-accent: #181818;
+  --knowledge-dot: rgba(125, 142, 181, .22);
+  min-height: 100dvh;
+  background: var(--knowledge-bg);
+  color: var(--knowledge-ink);
+}
+.knowledge-explorer.archify-explorer[data-theme="light"] {
+  color-scheme: light;
+  --knowledge-bg: #fafafa;
+  --knowledge-surface: #ffffff;
+  --knowledge-raised: #f5f5f5;
+  --knowledge-ink: #232527;
+  --knowledge-muted: #636363;
+  --knowledge-line: #e2e2e2;
+  --knowledge-brand: #1572b8;
+  --knowledge-brand-soft: #e8f4fc;
+  --knowledge-brand-soft-strong: #d1e8fa;
+  --knowledge-accent: #1572b8;
+  --knowledge-on-accent: #ffffff;
+  --knowledge-dot: #d1d9e5;
+}
+.archify-explorer .knowledge-panel-actions { flex-wrap: wrap; justify-content: flex-start; }
+.archify-explorer .diagram-shape-control { display: flex; align-items: center; gap: 7px; color: var(--knowledge-muted); font-size: 12px; }
+.archify-explorer .knowledge-mark { width: 40px; height: 40px; border-radius: 10px; box-shadow: none; background: var(--knowledge-brand-soft); color: var(--knowledge-brand); border: 1px solid var(--knowledge-brand-soft-strong); }
+.knowledge-explorer.archify-explorer .knowledge-graph,
+.knowledge-explorer.archify-explorer .knowledge-chat { background: var(--knowledge-surface); border-radius: 16px; box-shadow: none; }
+.knowledge-explorer.archify-explorer .knowledge-search { min-width: 0; background: var(--knowledge-surface); border-color: var(--knowledge-line); border-radius: 10px; box-shadow: none; }
+.knowledge-explorer.archify-explorer select,
+.knowledge-explorer.archify-explorer textarea,
+.knowledge-explorer.archify-explorer input[type="search"] { background: var(--knowledge-surface); color: var(--knowledge-ink); border-color: var(--knowledge-line); }
+.knowledge-explorer.archify-explorer button { border-radius: 8px; color: var(--knowledge-on-accent); }
+.knowledge-explorer.archify-explorer button:hover:not(:disabled) { background: var(--knowledge-brand); filter: brightness(1.12); }
+.knowledge-explorer.archify-explorer button.secondary,
+.knowledge-explorer.archify-explorer .secondary-link { background: var(--knowledge-raised); color: var(--knowledge-muted); border: 1px solid var(--knowledge-line); border-radius: 8px; }
+.knowledge-explorer.archify-explorer button.secondary:hover:not(:disabled) { background: var(--knowledge-brand-soft); color: var(--knowledge-ink); filter: none; }
+.knowledge-explorer.archify-explorer .explorer-stage {
+  position: relative;
+  background-color: var(--knowledge-surface);
+  background-image: radial-gradient(circle, var(--knowledge-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-color: var(--knowledge-line);
+  border-radius: 12px;
+  height: clamp(360px, 48vh, 520px);
+  min-height: 360px;
+  scroll-margin-top: 20px;
+}
+.archify-explorer .diagram-navigation { position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--knowledge-line); border-radius: 10px; background: var(--knowledge-raised); }
+.archify-explorer .diagram-navigation button { min-width: 36px; min-height: 36px; padding: 5px 10px; border: 0 !important; font-size: 16px; }
+.archify-explorer .diagram-navigation .diagram-scale { min-width: 72px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.knowledge-explorer.archify-explorer .task-shortcuts button { background: var(--knowledge-raised); border-color: var(--knowledge-line); color: var(--knowledge-muted); }
+.knowledge-explorer.archify-explorer .task-shortcuts button:hover:not(:disabled) { color: var(--knowledge-ink); background: var(--knowledge-brand-soft); }
+.archify-explorer .knowledge-graph-legend { color: var(--knowledge-muted); }
+.archify-explorer .knowledge-graph-legend li span { border-radius: 2px; }
+.knowledge-explorer.archify-explorer details > summary,
+.knowledge-explorer.archify-explorer .explorer-tools > summary { color: var(--knowledge-muted); }
+.knowledge-explorer.archify-explorer .explorer-filters,
+.knowledge-explorer.archify-explorer .dataset-details,
+.knowledge-explorer.archify-explorer .mock-driver { background: var(--knowledge-raised); }
+.knowledge-explorer.archify-explorer .companion button { background: var(--knowledge-surface); }
+.knowledge-explorer.archify-explorer .companion button[aria-pressed="true"] { background: var(--knowledge-brand-soft); }
+.archify-explorer .knowledge-message { background: var(--knowledge-raised); border-radius: 10px; }
+.archify-explorer .knowledge-message.user { background: var(--knowledge-brand-soft); border-radius: 10px; }
+.archify-explorer .knowledge-citation { background: var(--knowledge-surface); border-radius: 10px; box-shadow: none; }
+.knowledge-explorer.archify-explorer blockquote { background: var(--knowledge-raised); color: var(--knowledge-ink); }
+.archify-explorer .knowledge-composer > label { color: var(--knowledge-ink); }
+.knowledge-explorer.archify-explorer .source-dialog { background: var(--knowledge-surface); color: var(--knowledge-ink); }
+.knowledge-explorer.archify-explorer .error-notice { background: var(--knowledge-raised); color: #fb7185; }
+.knowledge-explorer.archify-explorer[data-theme="light"] .error-notice { color: #be123c; }
+.archify-explorer .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.archify-explorer .knowledge-layout { grid-template-columns: minmax(0, 1fr) minmax(360px, 420px); align-items: start; }
+.archify-explorer .knowledge-layout.is-expanded { grid-template-columns: minmax(0, 1fr); }
+.archify-explorer .knowledge-header { margin-bottom: 22px; }
+.archify-explorer .knowledge-brand h1 { font-size: clamp(22px, 2vw, 30px); text-wrap: balance; }
+.archify-explorer .knowledge-search { flex-wrap: nowrap; }
+.archify-explorer .knowledge-search:focus-within { border-color: var(--knowledge-brand); }
+.archify-explorer .knowledge-search input { min-width: 0; }
+.archify-explorer .search-clear { margin-right: 8px; padding: 7px 9px; flex: none; font-size: 12px; }
+.archify-explorer .knowledge-panel-heading { flex-wrap: wrap; gap: 12px; }
+.archify-explorer .knowledge-panel-actions p { font-size: 11px; }
+.archify-explorer .explorer-list { margin: 0 auto 18px; max-width: 1680px; padding: 12px 16px; border: 1px solid var(--knowledge-line); border-radius: 12px; background: var(--knowledge-surface); }
+.archify-explorer .explorer-list > summary { cursor: pointer; font-size: 14px; }
+.archify-explorer .explorer-list > summary span { display: inline-block; margin-left: 16px; font-size: 12px; font-weight: 400; }
+.archify-explorer .explorer-results { margin-top: 14px; }
+.archify-explorer .results-description { color: var(--knowledge-muted); font-size: 13px; }
+.archify-explorer .results-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.archify-explorer .results-columns h3 { font-size: 14px; margin: 4px 0 8px; }
+.archify-explorer .results-columns h3 span { color: var(--knowledge-brand); font-variant-numeric: tabular-nums; }
+.archify-explorer .results-columns p { font-size: 13px; color: var(--knowledge-muted); }
+.archify-explorer .results-columns li { content-visibility: auto; contain-intrinsic-size: auto 80px; }
+.knowledge-explorer.archify-explorer .companion button { color: var(--knowledge-ink); font-size: 14px; padding: 12px; }
+.knowledge-explorer.archify-explorer .companion button:hover:not(:disabled) { background: var(--knowledge-brand-soft); color: var(--knowledge-ink); filter: none; }
+.archify-explorer .companion small { color: var(--knowledge-muted); font-size: 12px; line-height: 1.6; }
+.archify-explorer .graph-selection-summary { min-height: 98px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--knowledge-line); }
+.archify-explorer .graph-selection-summary > div:first-child { min-width: 0; flex: 1 1 250px; }
+.archify-explorer .graph-selection-summary h3 { margin: 4px 0 6px; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.archify-explorer .graph-selection-summary p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--knowledge-muted); overflow-wrap: anywhere; }
+.archify-explorer .graph-selection-summary .section-kicker { font-size: 11px; color: var(--knowledge-brand); }
+.archify-explorer .selection-actions, .archify-explorer .task-feedback { display: flex; flex-wrap: wrap; gap: 8px; }
+.archify-explorer .selection-actions button { font-size: 12px; }
+.archify-explorer .task-feedback { align-items: center; padding: 12px; margin: 12px 0; border: 1px solid var(--knowledge-brand-soft-strong); border-radius: 10px; background: var(--knowledge-brand-soft); }
+.archify-explorer .task-feedback p { margin: 0; flex-basis: 100%; font-size: 13px; }
+.knowledge-explorer.archify-explorer .knowledge-chat { position: sticky; top: 20px; min-height: 620px; scroll-margin-top: 20px; }
+.archify-explorer .knowledge-conversation { max-height: 52vh; }
+.archify-explorer .connection-pill { background: var(--knowledge-brand-soft); color: var(--knowledge-brand); white-space: nowrap; }
+.archify-explorer .graph-return { align-self: flex-start; margin-top: 12px; font-size: 12px; }
+.archify-explorer .knowledge-citation h3, .archify-explorer .knowledge-message h3 { overflow-wrap: anywhere; }
+.knowledge-explorer.archify-explorer .source-dialog { overscroll-behavior: contain; }
+.knowledge-explorer.archify-explorer :focus-visible { outline-color: var(--knowledge-brand); }
+.knowledge-explorer.archify-explorer button, .knowledge-explorer.archify-explorer a, .knowledge-explorer.archify-explorer summary { touch-action: manipulation; }
+@media (max-width: 980px) {
+  .archify-explorer .knowledge-layout { grid-template-columns: minmax(0, 1fr); }
+  .knowledge-explorer.archify-explorer .graph-layout-toggle { display: none; }
+  .knowledge-explorer.archify-explorer .knowledge-chat { position: static; inset: auto; max-height: none; min-height: 0; overflow: visible; box-shadow: none; }
+  .archify-explorer .knowledge-conversation { max-height: none; overflow: visible; }
+  .archify-explorer .knowledge-composer { margin-top: 24px; }
+}
+@media (max-width: 620px) {
+  .archify-explorer .knowledge-header-actions { gap: 8px; }
+  .archify-explorer .diagram-navigation { right: 8px; bottom: 8px; }
+  .knowledge-explorer.archify-explorer .explorer-stage { height: 280px; min-height: 280px; }
+  .archify-explorer .results-columns { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .archify-explorer .explorer-list > summary span { display: block; margin: 6px 0 0 16px; }
+  .archify-explorer .knowledge-search { min-height: 48px; }
+  .archify-explorer .knowledge-brand h1 { font-size: 23px; }
+  .archify-explorer .knowledge-brand .subtitle { font-size: 13px; }
+  .knowledge-explorer.archify-explorer button { min-height: 40px; }
+}

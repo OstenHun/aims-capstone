@@ -1,0 +1,4 @@
+{
+  "base_url": "https://llm.aolda.net/v1",
+  "model": "aolda/aolda-routing-v1"
+}

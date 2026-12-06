@@ -1,0 +1,864 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIMS Graph View Agent protocol contract",
+  "protocol_version": "aims.agent.v1",
+  "request": {
+    "$defs": {
+      "VisibleGraph": {
+        "additionalProperties": false,
+        "description": "Optional client view context, always scoped to ``graph_generation``.",
+        "properties": {
+          "node_ids": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Node Ids",
+            "type": "array"
+          },
+          "edge_ids": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+              "type": "string"
+            },
+            "maxItems": 400,
+            "title": "Edge Ids",
+            "type": "array"
+          },
+          "relation_types": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Relation Types",
+            "type": "array"
+          }
+        },
+        "title": "VisibleGraph",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "protocol_version": {
+        "const": "aims.agent.v1",
+        "default": "aims.agent.v1",
+        "title": "Protocol Version",
+        "type": "string"
+      },
+      "thread_id": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+        "title": "Thread Id",
+        "type": "string"
+      },
+      "question": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "title": "Question",
+        "type": "string"
+      },
+      "graph_generation": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+        "title": "Graph Generation",
+        "type": "string"
+      },
+      "visible_graph": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/VisibleGraph"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      }
+    },
+    "required": [
+      "thread_id",
+      "question",
+      "graph_generation"
+    ],
+    "title": "RunRequest",
+    "type": "object"
+  },
+  "stream_event": {
+    "$defs": {
+      "AnswerCompletedEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "protocol_version": {
+            "const": "aims.agent.v1",
+            "default": "aims.agent.v1",
+            "title": "Protocol Version",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "graph_generation": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Graph Generation",
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "answer.completed",
+            "default": "answer.completed",
+            "title": "Type",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/$defs/AnswerCompletedPayload"
+          }
+        },
+        "required": [
+          "run_id",
+          "seq",
+          "graph_generation",
+          "timestamp",
+          "payload"
+        ],
+        "title": "AnswerCompletedEvent",
+        "type": "object"
+      },
+      "AnswerCompletedPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Message Id",
+            "type": "string"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/$defs/Citation"
+            },
+            "maxItems": 20,
+            "title": "Citations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "message_id"
+        ],
+        "title": "AnswerCompletedPayload",
+        "type": "object"
+      },
+      "AnswerDeltaEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "protocol_version": {
+            "const": "aims.agent.v1",
+            "default": "aims.agent.v1",
+            "title": "Protocol Version",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "graph_generation": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Graph Generation",
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "answer.delta",
+            "default": "answer.delta",
+            "title": "Type",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/$defs/AnswerDeltaPayload"
+          }
+        },
+        "required": [
+          "run_id",
+          "seq",
+          "graph_generation",
+          "timestamp",
+          "payload"
+        ],
+        "title": "AnswerDeltaEvent",
+        "type": "object"
+      },
+      "AnswerDeltaPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Message Id",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message_id",
+          "text"
+        ],
+        "title": "AnswerDeltaPayload",
+        "type": "object"
+      },
+      "AnswerStartedEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "protocol_version": {
+            "const": "aims.agent.v1",
+            "default": "aims.agent.v1",
+            "title": "Protocol Version",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "graph_generation": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Graph Generation",
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "answer.started",
+            "default": "answer.started",
+            "title": "Type",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/$defs/AnswerStartedPayload"
+          }
+        },
+        "required": [
+          "run_id",
+          "seq",
+          "graph_generation",
+          "timestamp",
+          "payload"
+        ],
+        "title": "AnswerStartedEvent",
+        "type": "object"
+      },
+      "AnswerStartedPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Message Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message_id"
+        ],
+        "title": "AnswerStartedPayload",
+        "type": "object"
+      },
+      "Citation": {
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "title"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "GraphCommandEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "protocol_version": {
+            "const": "aims.agent.v1",
+            "default": "aims.agent.v1",
+            "title": "Protocol Version",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "graph_generation": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Graph Generation",
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "graph.command",
+            "default": "graph.command",
+            "title": "Type",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/$defs/GraphCommandPayload"
+          }
+        },
+        "required": [
+          "run_id",
+          "seq",
+          "graph_generation",
+          "timestamp",
+          "payload"
+        ],
+        "title": "GraphCommandEvent",
+        "type": "object"
+      },
+      "GraphCommandPayload": {
+        "additionalProperties": false,
+        "description": "One atomic, idempotent graph mutation command for protocol v1.",
+        "properties": {
+          "command_id": {
+            "format": "uuid",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "op": {
+            "const": "focus_subgraph",
+            "default": "focus_subgraph",
+            "title": "Op",
+            "type": "string"
+          },
+          "targets": {
+            "$ref": "#/$defs/GraphTargets"
+          },
+          "relation_types": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Relation Types",
+            "type": "array"
+          },
+          "view": {
+            "$ref": "#/$defs/GraphView"
+          },
+          "emphasis": {
+            "$ref": "#/$defs/GraphEmphasis"
+          },
+          "transition": {
+            "$ref": "#/$defs/GraphTransition"
+          },
+          "fallback": {
+            "const": "show_overview",
+            "default": "show_overview",
+            "title": "Fallback",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "targets"
+        ],
+        "title": "GraphCommandPayload",
+        "type": "object"
+      },
+      "GraphEmphasis": {
+        "additionalProperties": false,
+        "properties": {
+          "dim_others": {
+            "default": true,
+            "title": "Dim Others",
+            "type": "boolean"
+          },
+          "hide_unrelated_edges": {
+            "default": true,
+            "title": "Hide Unrelated Edges",
+            "type": "boolean"
+          }
+        },
+        "title": "GraphEmphasis",
+        "type": "object"
+      },
+      "GraphNoopEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "protocol_version": {
+            "const": "aims.agent.v1",
+            "default": "aims.agent.v1",
+            "title": "Protocol Version",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "graph_generation": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Graph Generation",
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "graph.noop",
+            "default": "graph.noop",
+            "title": "Type",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/$defs/GraphNoopPayload"
+          }
+        },
+        "required": [
+          "run_id",
+          "seq",
+          "graph_generation",
+          "timestamp",
+          "payload"
+        ],
+        "title": "GraphNoopEvent",
+        "type": "object"
+      },
+      "GraphNoopPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "enum": [
+              "unsupported_question",
+              "invalid_graph_context",
+              "invalid_planner_command",
+              "cancelled"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "fallback": {
+            "const": "show_overview",
+            "default": "show_overview",
+            "title": "Fallback",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "GraphNoopPayload",
+        "type": "object"
+      },
+      "GraphTargets": {
+        "additionalProperties": false,
+        "properties": {
+          "node_ids": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Node Ids",
+            "type": "array"
+          },
+          "edge_ids": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Edge Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "node_ids"
+        ],
+        "title": "GraphTargets",
+        "type": "object"
+      },
+      "GraphTransition": {
+        "additionalProperties": false,
+        "properties": {
+          "duration_ms": {
+            "default": 600,
+            "maximum": 5000,
+            "minimum": 0,
+            "title": "Duration Ms",
+            "type": "integer"
+          }
+        },
+        "title": "GraphTransition",
+        "type": "object"
+      },
+      "GraphView": {
+        "additionalProperties": false,
+        "properties": {
+          "fit": {
+            "const": "targets",
+            "default": "targets",
+            "title": "Fit",
+            "type": "string"
+          },
+          "padding_px": {
+            "default": 48,
+            "maximum": 256,
+            "minimum": 0,
+            "title": "Padding Px",
+            "type": "integer"
+          }
+        },
+        "title": "GraphView",
+        "type": "object"
+      },
+      "RunCompletedEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "protocol_version": {
+            "const": "aims.agent.v1",
+            "default": "aims.agent.v1",
+            "title": "Protocol Version",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "graph_generation": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Graph Generation",
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "run.completed",
+            "default": "run.completed",
+            "title": "Type",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/$defs/RunCompletedPayload"
+          }
+        },
+        "required": [
+          "run_id",
+          "seq",
+          "graph_generation",
+          "timestamp",
+          "payload"
+        ],
+        "title": "RunCompletedEvent",
+        "type": "object"
+      },
+      "RunCompletedPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Message Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message_id"
+        ],
+        "title": "RunCompletedPayload",
+        "type": "object"
+      },
+      "RunErrorEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "protocol_version": {
+            "const": "aims.agent.v1",
+            "default": "aims.agent.v1",
+            "title": "Protocol Version",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "graph_generation": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Graph Generation",
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "run.error",
+            "default": "run.error",
+            "title": "Type",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/$defs/RunErrorPayload"
+          }
+        },
+        "required": [
+          "run_id",
+          "seq",
+          "graph_generation",
+          "timestamp",
+          "payload"
+        ],
+        "title": "RunErrorEvent",
+        "type": "object"
+      },
+      "RunErrorPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "internal_error",
+              "run_cancelled"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          },
+          "retryable": {
+            "title": "Retryable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "title": "RunErrorPayload",
+        "type": "object"
+      },
+      "RunStartedEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "protocol_version": {
+            "const": "aims.agent.v1",
+            "default": "aims.agent.v1",
+            "title": "Protocol Version",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "graph_generation": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Graph Generation",
+            "type": "string"
+          },
+          "timestamp": {
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "run.started",
+            "default": "run.started",
+            "title": "Type",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/$defs/RunStartedPayload"
+          }
+        },
+        "required": [
+          "run_id",
+          "seq",
+          "graph_generation",
+          "timestamp",
+          "payload"
+        ],
+        "title": "RunStartedEvent",
+        "type": "object"
+      },
+      "RunStartedPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "thread_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+            "title": "Thread Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "thread_id"
+        ],
+        "title": "RunStartedPayload",
+        "type": "object"
+      }
+    },
+    "discriminator": {
+      "mapping": {
+        "answer.completed": "#/$defs/AnswerCompletedEvent",
+        "answer.delta": "#/$defs/AnswerDeltaEvent",
+        "answer.started": "#/$defs/AnswerStartedEvent",
+        "graph.command": "#/$defs/GraphCommandEvent",
+        "graph.noop": "#/$defs/GraphNoopEvent",
+        "run.completed": "#/$defs/RunCompletedEvent",
+        "run.error": "#/$defs/RunErrorEvent",
+        "run.started": "#/$defs/RunStartedEvent"
+      },
+      "propertyName": "type"
+    },
+    "oneOf": [
+      {
+        "$ref": "#/$defs/RunStartedEvent"
+      },
+      {
+        "$ref": "#/$defs/GraphCommandEvent"
+      },
+      {
+        "$ref": "#/$defs/GraphNoopEvent"
+      },
+      {
+        "$ref": "#/$defs/AnswerStartedEvent"
+      },
+      {
+        "$ref": "#/$defs/AnswerDeltaEvent"
+      },
+      {
+        "$ref": "#/$defs/AnswerCompletedEvent"
+      },
+      {
+        "$ref": "#/$defs/RunCompletedEvent"
+      },
+      {
+        "$ref": "#/$defs/RunErrorEvent"
+      }
+    ]
+  }
+}

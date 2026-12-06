@@ -1,0 +1,384 @@
+{
+  "snapshot": {
+    "protocol_version": "aims.graph.synthetic.v0",
+    "dataset_id": "synthetic-ams",
+    "generation": "synthetic-generation-1",
+    "nodes": [
+      {
+        "id": "project-ams",
+        "label": "Project AMS",
+        "kind": "project",
+        "summary": "Application Monitoring System 프로젝트",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "decision-metrics-retention",
+        "label": "장기 메트릭 저장소 선택",
+        "kind": "decision",
+        "summary": "학기 이후까지 메트릭을 보존할 저장 기술을 선택",
+        "x": 180,
+        "y": 0
+      },
+      {
+        "id": "technology-thanos",
+        "label": "Thanos",
+        "kind": "technology",
+        "summary": "Prometheus 호환 장기 메트릭 저장 기술",
+        "x": 360,
+        "y": 0
+      },
+      {
+        "id": "rationale-long-term-retention",
+        "label": "장기 보존 필요성",
+        "kind": "rationale",
+        "summary": "Prometheus 단독 장기 보존의 한계와 학기 이후 추이 분석 필요",
+        "x": 360,
+        "y": 220
+      },
+      {
+        "id": "document-ams-final-report",
+        "label": "AMS 최종보고서",
+        "kind": "document",
+        "summary": "Thanos 선택과 운영 근거를 기록한 프로젝트 문서",
+        "x": 180,
+        "y": 220
+      },
+      {
+        "id": "market-research",
+        "label": "시장 조사",
+        "kind": "topic",
+        "summary": "경쟁 제품과 오픈소스 후보 조사",
+        "x": 0,
+        "y": 220
+      },
+      {
+        "id": "cytoscape",
+        "label": "Cytoscape.js",
+        "kind": "technology",
+        "summary": "기본 그래프 렌더러 후보",
+        "x": 0,
+        "y": 440
+      },
+      {
+        "id": "rag",
+        "label": "RAG 후속 단계",
+        "kind": "topic",
+        "summary": "Phase 1 이후 검토할 검색·답변 고도화",
+        "x": 180,
+        "y": 440
+      },
+      {
+        "id": "opensearch",
+        "label": "OpenSearch",
+        "kind": "technology",
+        "summary": "후속 검색 인프라 후보",
+        "x": 360,
+        "y": 440
+      }
+    ],
+    "edges": [
+      {
+        "id": "ams-decision",
+        "source": "project-ams",
+        "target": "decision-metrics-retention",
+        "type": "HAS_DECISION",
+        "label": "결정"
+      },
+      {
+        "id": "decision-thanos",
+        "source": "decision-metrics-retention",
+        "target": "technology-thanos",
+        "type": "SELECTED_TECHNOLOGY",
+        "label": "선택 기술"
+      },
+      {
+        "id": "thanos-rationale",
+        "source": "technology-thanos",
+        "target": "rationale-long-term-retention",
+        "type": "EXPLAINED_BY",
+        "label": "선택 근거"
+      },
+      {
+        "id": "rationale-document",
+        "source": "rationale-long-term-retention",
+        "target": "document-ams-final-report",
+        "type": "DOCUMENTED_IN",
+        "label": "문서화"
+      },
+      {
+        "id": "market-cytoscape",
+        "source": "market-research",
+        "target": "cytoscape",
+        "type": "EVALUATES",
+        "label": "평가"
+      },
+      {
+        "id": "rag-opensearch",
+        "source": "rag",
+        "target": "opensearch",
+        "type": "MAY_USE",
+        "label": "후보"
+      },
+      {
+        "id": "document-market",
+        "source": "document-ams-final-report",
+        "target": "market-research",
+        "type": "REQUESTS",
+        "label": "요청"
+      }
+    ],
+    "bindings": [
+      {
+        "citation": {
+          "evidence_id": "synthetic-evidence-retention",
+          "source_id": "synthetic-source-ams",
+          "source_version": "synthetic-revision-1",
+          "locator": {
+            "block_id": "synthetic-block-retention",
+            "start": 0,
+            "end": 111
+          }
+        },
+        "targets": [
+          {
+            "kind": "node",
+            "id": "project-ams"
+          },
+          {
+            "kind": "node",
+            "id": "decision-metrics-retention"
+          },
+          {
+            "kind": "node",
+            "id": "technology-thanos"
+          },
+          {
+            "kind": "node",
+            "id": "rationale-long-term-retention"
+          },
+          {
+            "kind": "node",
+            "id": "document-ams-final-report"
+          },
+          {
+            "kind": "edge",
+            "id": "ams-decision"
+          },
+          {
+            "kind": "edge",
+            "id": "decision-thanos"
+          },
+          {
+            "kind": "edge",
+            "id": "thanos-rationale"
+          },
+          {
+            "kind": "edge",
+            "id": "rationale-document"
+          }
+        ]
+      },
+      {
+        "citation": {
+          "evidence_id": "synthetic-evidence-market",
+          "source_id": "synthetic-source-ams",
+          "source_version": "synthetic-revision-1",
+          "locator": {
+            "block_id": "synthetic-block-market",
+            "start": 0,
+            "end": 87
+          }
+        },
+        "targets": [
+          {
+            "kind": "node",
+            "id": "document-ams-final-report"
+          },
+          {
+            "kind": "node",
+            "id": "market-research"
+          },
+          {
+            "kind": "node",
+            "id": "cytoscape"
+          },
+          {
+            "kind": "edge",
+            "id": "document-market"
+          },
+          {
+            "kind": "edge",
+            "id": "market-cytoscape"
+          }
+        ]
+      },
+      {
+        "citation": {
+          "evidence_id": "synthetic-evidence-search",
+          "source_id": "synthetic-source-ams",
+          "source_version": "synthetic-revision-1",
+          "locator": {
+            "block_id": "synthetic-block-search",
+            "start": 0,
+            "end": 87
+          }
+        },
+        "targets": [
+          {
+            "kind": "node",
+            "id": "rag"
+          },
+          {
+            "kind": "node",
+            "id": "opensearch"
+          },
+          {
+            "kind": "edge",
+            "id": "rag-opensearch"
+          }
+        ]
+      }
+    ],
+    "example_question": "AMS에서 Thanos를 선택한 이유는?",
+    "context_question": "선택한 항목의 근거를 알려줘."
+  },
+  "request": {
+    "protocol_version": "aims.agent.synthetic.v0",
+    "thread_id": "synthetic-thread",
+    "question": "선택한 항목의 근거를 알려줘.",
+    "graph_context": {
+      "kind": "node",
+      "id": "technology-thanos",
+      "dataset_id": "synthetic-ams",
+      "generation": "synthetic-generation-1"
+    }
+  },
+  "bundle": {
+    "bundle_id": "synthetic-bundle-ams-1",
+    "generation": "synthetic-generation-1",
+    "policy_revision": "synthetic-policy-v1",
+    "validity": "valid",
+    "completeness": "complete",
+    "evidence": [
+      {
+        "evidence_id": "synthetic-evidence-retention",
+        "source_id": "synthetic-source-ams",
+        "source_version": "synthetic-revision-1",
+        "generation": "synthetic-generation-1",
+        "locator": {
+          "block_id": "synthetic-block-retention",
+          "start": 0,
+          "end": 111
+        },
+        "excerpt": "합성 AMS 프로젝트는 학기 이후에도 메트릭 추이를 분석하기 위해 Prometheus와 호환되는 Thanos를 장기 저장 기술로 선택했다. 이 결정과 장기 보존 필요성은 AMS 최종보고서에 기록한다.",
+        "approval": "approved",
+        "sensitivity": "synthetic",
+        "retrieval_method": "exact_question"
+      }
+    ],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "synthetic-source-ams",
+      "source_version": "synthetic-revision-1",
+      "generation": "synthetic-generation-1",
+      "block_id": "synthetic-block-retention",
+      "text": "합성 AMS 프로젝트는 학기 이후에도 메트릭 추이를 분석하기 위해 Prometheus와 호환되는 Thanos를 장기 저장 기술로 선택했다. 이 결정과 장기 보존 필요성은 AMS 최종보고서에 기록한다."
+    }
+  ],
+  "events": [
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 1,
+      "type": "run.started",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {}
+    },
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 2,
+      "type": "graph.noop",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {
+        "reason_code": "no_graph_context",
+        "fallback": "preserve_view",
+        "bundle_id": "synthetic-bundle-ams-1",
+        "generation": "synthetic-generation-1"
+      }
+    },
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 3,
+      "type": "answer.started",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {
+        "answer_id": "answer-web-test",
+        "bundle_id": "synthetic-bundle-ams-1",
+        "generation": "synthetic-generation-1",
+        "claims": [
+          {
+            "part_index": 0,
+            "evidence_ids": [
+              "synthetic-evidence-retention"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidence_id": "synthetic-evidence-retention",
+            "source_id": "synthetic-source-ams",
+            "source_version": "synthetic-revision-1",
+            "locator": {
+              "block_id": "synthetic-block-retention",
+              "start": 0,
+              "end": 111
+            }
+          }
+        ]
+      }
+    },
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 4,
+      "type": "answer.delta",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {
+        "answer_id": "answer-web-test",
+        "bundle_id": "synthetic-bundle-ams-1",
+        "generation": "synthetic-generation-1",
+        "part_index": 0,
+        "text": "합성 문서의 발췌: 합성 AMS 프로젝트는 학기 이후에도 메트릭 추이를 분석하기 위해 Prometheus와 호환되는 Thanos를 장기 저장 기술로 선택했다. 이 결정과 장기 보존 필요성은 AMS 최종보고서에 기록한다."
+      }
+    },
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 5,
+      "type": "answer.completed",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {
+        "answer_id": "answer-web-test",
+        "bundle_id": "synthetic-bundle-ams-1",
+        "generation": "synthetic-generation-1",
+        "part_count": 1
+      }
+    },
+    {
+      "protocol_version": "aims.agent.synthetic.v0",
+      "run_id": "run-web-test",
+      "seq": 6,
+      "type": "run.completed",
+      "timestamp": "2026-10-15T00:00:00+00:00",
+      "payload": {
+        "outcome": "answered",
+        "reason_code": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aims-agent
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: aims-agent
+  template:
+    metadata:
+      labels:
+        app: aims-agent
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: agent
+          image: aims-knowledge:local
+          command: ["python", "-m", "aims_agent.server"]
+          args: ["--qdrant", "--host", "0.0.0.0", "--web", "/opt/aims/web"]
+          ports:
+            - {name: http, containerPort: 8001}
+          readinessProbe:
+            httpGet: {port: http, path: /healthz}
+          envFrom:
+            - configMapRef: {name: aims-search}
+            - secretRef: {name: aims-qdrant-reader}
+            - secretRef: {name: aims-embedding}
+            - secretRef: {name: aims-member-gateway}
+            # Keyword search, when the keyword side collection is set up: QDRANT_KEYWORD_COLLECTION and a key
+            # that may only read it (QDRANT_KEYWORD_API_KEY) come from one Secret. Without it, meaning only.
+            - secretRef: {name: aims-qdrant-keywords-reader, optional: true}
+          env:
+            # Reader reports of wrong project nodes, when the report collection is set up: its name and a
+            # key that may write only it come from one Secret, so the server never has one without the other.
+            - name: AIMS_REPORTS_COLLECTION
+              valueFrom: {secretKeyRef: {name: aims-qdrant-reports-writer, key: AIMS_REPORTS_COLLECTION, optional: true}}
+            - name: AIMS_REPORTS_QDRANT_API_KEY
+              valueFrom: {secretKeyRef: {name: aims-qdrant-reports-writer, key: QDRANT_API_KEY, optional: true}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aims-agent
+spec:
+  type: ClusterIP
+  selector: {app: aims-agent}
+  ports:
+    - {name: http, port: 80, targetPort: http}
